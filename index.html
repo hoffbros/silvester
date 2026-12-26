@@ -67,6 +67,10 @@ nav a.ok::before{background:#ffe2a8 url("data:image/svg+xml,%3Csvg xmlns='http:/
 <section id="wahl" aria-label="Rakete wählen"><p>Welche Rakete soll hoch?</p><div id="arten"></div></section>
 <nav aria-label="Beschäftigungen"><div><p id="stand">Zehn Dinge für die Zeit bis Mitternacht</p><ul id="menue"></ul></div></nav>
 <style>
+#gruss{background:var(--sekt)}#gruss img{display:block;width:100%;height:auto;border-radius:14px}
+</style>
+<section class="band" id="gruss"><div><img src="wir.jpg" width="900" height="984" alt="Sabine und Mike als Comiczeichnung"><div><h2>Von uns für euch</h2><p>Schön, dass ihr da seid! Zum Jahreswechsel gibt es von uns ein eigenes Lied. Dreht den Ton auf, stoßt an und singt laut mit.</p><button id="lied">Unser Lied abspielen</button></div></div></section>
+<style>
 #wachs{background:var(--minze)}
 #schale{display:block;width:100%;max-width:460px;margin:auto;cursor:pointer}
 #form{transition:opacity .6s,transform .9s;transform-origin:200px 150px}#form.neu{opacity:0;transform:scale(.2) rotate(50deg)}
@@ -180,7 +184,8 @@ $('menue').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefau
 // Ton
 let laut=false;const musik=$('musik'),pool=Array.from({length:5},()=>{const a=new Audio('knall.mp3');a.preload='auto';return a}),plopp=new Audio('korken.mp3');let pi=0;
 const knall=()=>{if(!laut)return;const a=pool[pi++%5];a.currentTime=0;a.volume=.35+Math.random()*.4;a.play().catch(()=>{})};
-$('ton').onclick=e=>{e.stopPropagation();laut=!laut;$('ton').textContent=laut?'Ton aus':'Unser Lied abspielen';if(laut){musik.play().catch(()=>{});[...pool,plopp].forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}else musik.pause()};
+$('ton').onclick=e=>{e.stopPropagation();laut=!laut;$('ton').textContent=laut?'Ton aus':'Unser Lied abspielen';$('lied').textContent=laut?'Lied anhalten':'Unser Lied abspielen';if(laut){musik.play().catch(()=>{});[...pool,plopp].forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}else musik.pause()};
+$('lied').onclick=()=>$('ton').click();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musik.pause();else if(laut)musik.play().catch(()=>{})});
 
 // Dortmund bei Nacht: U-Turm, Stadion, Reinoldikirche mit echter Uhrzeit, Florianturm, Petrikirche. Wichtiges liegt in der Mitte, damit es auch aufs Handy passt
