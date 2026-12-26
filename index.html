@@ -30,6 +30,7 @@ header canvas{height:100%}header #stadt{height:42%;width:auto;aspect-ratio:3;lef
 .kopf h1{font-size:clamp(32px,7.6vw,56px)}
 .kopf p{margin:10px auto 0;max-width:36ch;text-wrap:balance}
 #alter{margin:clamp(14px,2.6vh,26px) auto 0}#alter b{display:block;font:400 clamp(72px,22vw,150px)/1 Limelight,Georgia,serif;color:#ffe2a8}
+#fremd{position:absolute;left:14px;bottom:20px;z-index:3;margin:0;max-width:calc(100% - 150px);padding:10px 14px;border-radius:10px;background:#1d0615;color:#ffe2a8;font-weight:600;font-size:15px;text-align:left}#ehre{margin-top:6px;pointer-events:auto;position:relative;z-index:2;background:#ffd400;color:var(--wein)}
 #unter{transition:opacity .4s}.knallt #unter{opacity:.12}
 #uhr{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);margin:clamp(18px,3.4vh,34px) auto 0;max-width:680px}
 #uhr div{flex:1;padding:10px 0 8px;background:#1d0615b8;border-radius:10px}
@@ -42,11 +43,12 @@ header canvas{height:100%}header #stadt{height:42%;width:auto;aspect-ratio:3;lef
 <canvas id="fw" aria-hidden="true"></canvas><svg id="stadt" preserveAspectRatio="xMidYMax slice" viewBox="0 0 900 300" aria-hidden="true"></svg>
 <div class="kopf"><h1 id="titel">Bald ist 2027</h1>
 <div id="uhr" role="timer" aria-label="Countdown bis Neujahr"><div><b id="u0">0</b><span>Tage</span></div><div><b id="u1">00</b><span>Std</span></div><div><b id="u2">00</b><span>Min</span></div><div><b id="u3">00</b><span>Sek</span></div></div>
-<div id="alter" hidden><b>2027</b><span id="alt2"></span></div><p id="unter">Sabine &amp; Mike wünschen einen guten Rutsch. Tipp in den Himmel über Dortmund!</p></div>
-<div id="zehn" hidden></div><button id="ton">Ton an</button></header>
+<div id="alter" hidden><b>2027</b><span id="alt2"></span></div><p id="unter">Sabine &amp; Mike wünschen einen guten Rutsch. Tipp in den Himmel über Dortmund!</p><button id="ehre" hidden></button></div>
+<p id="fremd" role="status" hidden></p><div id="zehn" hidden></div><button id="ton">Ton an</button></header>
 <style>
 nav{background:var(--wein);padding:22px max(5vw,18px);color:#fff6e6}
 nav>div{max-width:1080px;margin:auto}
+nav li[hidden]{display:none}
 nav p{margin:0 0 12px;font-weight:600}
 nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
 @media(max-width:600px){nav ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -128,6 +130,16 @@ nav a.ok::before{background:#ffe2a8 url("data:image/svg+xml,%3Csvg xmlns='http:/
 </style>
 <section class="band" id="quiz"><div><div><h2>Silvesterquiz</h2><p id="qs">Frage 1 von 8</p><p id="qf"></p></div><div><div id="ant"></div><p id="qe" aria-live="polite"></p><button id="qw" hidden>Weiter</button><div class="brett" id="bq"></div></div></div></section>
 <style>
+#krone{background:#3d0f25;color:#fff6e6}#krone .brett li:nth-child(odd){background:#54193a}#krone .brett li small{display:inline;margin:0 0 0 8px;opacity:.85}
+#krone .brett li:first-child{background:#ffd400;color:var(--wein);font-size:20px;padding-block:14px}
+#kronbild{width:130px;display:block;margin-bottom:14px}#krone li svg{width:26px;flex:none}
+#wunsch{background:var(--minze)}#wunsch form{display:grid;gap:8px;margin-top:20px}#wunsch label{font-weight:600}#wunsch input,#wunsch textarea{border:0}#wunsch textarea{min-height:92px;resize:vertical}#wunsch form button{justify-self:start;margin-top:6px}
+#wand{list-style:none;margin:0;padding:0;columns:2;column-gap:10px;max-height:560px;overflow:auto;overscroll-behavior:auto}#wand li{break-inside:avoid;margin:0 0 10px;padding:14px 16px;border-radius:12px;background:var(--wein);color:#fff6e6;overflow-wrap:anywhere;line-height:1.4}
+#wand li:nth-child(3n+2){background:var(--sekt);color:var(--wein)}#wand li:nth-child(3n){background:var(--rot)}#wand li b{display:block;margin-top:8px;font:400 19px/1.2 Limelight,serif}
+</style>
+<section class="band" id="krone" hidden><div><div><svg id="kronbild" viewBox="0 0 130 84" aria-hidden="true"><path d="M10 70L4 20L36 44L65 6L94 44L126 20L120 70Z" fill="#ffd400"/><path d="M65 6L94 44L126 20L120 70H65Z" fill="#e0a800"/><path d="M10 72H120V82H10Z" fill="#c93a2b"/><circle cx="65" cy="57" r="7" fill="#9adfcd"/><circle cx="34" cy="60" r="5" fill="#c93a2b"/><circle cx="96" cy="60" r="5" fill="#c93a2b"/></svg><h2>Die Silvesterkrone</h2><p>In jedem der fünf Spiele gibt es bis zu 100 Punkte für dein bestes Ergebnis. Trag dich überall mit demselben Vornamen ein, dann zählt alles zusammen.</p><p id="krtext"></p></div><div class="brett"><h3>Gesamtwertung</h3><ol id="krliste"></ol></div></div></section>
+<section class="band" id="wunsch" hidden><div><div><h2>Wünsche für 2027</h2><p>Was wünschst du allen, die hier vorbeischauen? Jeder mit dem Link kann deinen Wunsch lesen.</p><form id="wf"><label for="wt">Dein Wunsch</label><textarea id="wt" maxlength="120" required></textarea><label for="wn">Dein Vorname</label><input id="wn" maxlength="16" autocomplete="off" required><button>An die Wand hängen</button></form><p id="wi" role="status"></p></div><ol id="wand"></ol></div></section>
+<style>
 #kapsel{background:#5a1833;color:#fff6e6}
 #kapsel textarea{min-height:170px;resize:vertical;margin:8px 0 12px;border:0}
 #kapsel label{font-weight:600}
@@ -150,7 +162,7 @@ footer{background:var(--wein);color:#fff6e6;text-align:center;padding:44px 18px 
 <section class="band" id="welt"><div><div><h2>Wo knallt es zuerst?</h2><p>Neujahr wandert einmal um die Erde. Die Uhrzeiten zeigen, wann es dort nach deiner Uhr so weit ist. Jedes Mal ein guter Grund zum Anstoßen.</p><p id="naechst"></p></div><ol id="orte"></ol></div></section>
 <footer><p>Kommt gut rüber!<br>Sabine &amp; Mike</p></footer>
 <audio id="musik" src="musik.mp3" loop preload="auto"></audio>
-<script src="netz.js"></script>
+<script src="netz.js?3"></script>
 <script>{
 const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,ZIEL=+new Date(2027,0,1);
 const lade=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},merke=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
@@ -159,9 +171,9 @@ const name=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}
 let wer=name();
 
 // Menü mit Haken
-const dinge=[['wachs','Wachsgießen'],['runde','Fragen für die Runde'],['rad','Glücksrad'],['korken','Korken fliegen lassen'],['blitz','Raketenblitz'],['stopp','Countdown im Kopf'],['paare','Glückspaare'],['quiz','Silvesterquiz'],['kapsel','Zeitkapsel'],['welt','Neujahr weltweit']],fertig=new Set(lade('silvester-ok',[]));
+const dinge=[['wachs','Wachsgießen'],['runde','Fragen für die Runde'],['rad','Glücksrad'],['korken','Korken fliegen lassen'],['blitz','Raketenblitz'],['stopp','Countdown im Kopf'],['paare','Glückspaare'],['quiz','Silvesterquiz'],['krone','Silvesterkrone'],['wunsch','Wunschwand'],['kapsel','Zeitkapsel'],['welt','Neujahr weltweit']],fertig=new Set(lade('silvester-ok',[]));
 $('menue').innerHTML=dinge.map(([i,n])=>`<li><a href="#${i}" id="m-${i}">${n}</a></li>`).join('');
-const neujahr=()=>Date.now()>=ZIEL;const haken=()=>{dinge.forEach(([i])=>$('m-'+i).classList.toggle('ok',fertig.has(i)));const n=dinge.filter(d=>fertig.has(d[0])).length;$('stand').textContent=!n?(neujahr()?'Zehn Dinge für die Neujahrsnacht':'Zehn Dinge für die Zeit bis Mitternacht'):n<10?`${n} von 10 geschafft. Was kommt als Nächstes?`:neujahr()?'Alles geschafft! Zeit für die Rekordjagd.':'Alles geschafft! Jetzt fehlt nur noch Mitternacht.'};
+const neujahr=()=>Date.now()>=ZIEL;const haken=()=>{dinge.forEach(([i])=>{$('m-'+i).classList.toggle('ok',fertig.has(i));$('m-'+i).parentNode.hidden=$(i).hidden});const da=dinge.filter(d=>!$(d[0]).hidden),g=da.length,n=da.filter(d=>fertig.has(d[0])).length,w={10:'Zehn',11:'Elf',12:'Zwölf'}[g];$('stand').textContent=!n?w+(neujahr()?' Dinge für die Neujahrsnacht':' Dinge für die Zeit bis Mitternacht'):n<g?`${n} von ${g} geschafft. Was kommt als Nächstes?`:neujahr()?'Alles geschafft! Zeit für die Rekordjagd.':'Alles geschafft! Jetzt fehlt nur noch Mitternacht.'};
 const ok=i=>{if(!fertig.has(i)){fertig.add(i);merke('silvester-ok',[...fertig]);haken()}};haken();
 $('menue').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$(a.hash.slice(1)).scrollIntoView();if(a.hash==='#welt')ok('welt')};
 
@@ -203,7 +215,7 @@ const mass=()=>{const q=Math.min(devicePixelRatio||1,2);W=C.clientWidth;Y=C.clie
 const FA=['#ffe2a8','#9adfcd','#ff8f7a','#fff6e6','#ffc04d','#8fd0ff'];
 const ARTEN=[['bunt','Bunt'],['gold','Goldregen'],['herz','Herz'],['stern','Stern'],['sg','Schwarz-Gelb'],['jahr','2027']];let art='bunt';
 $('arten').innerHTML=ARTEN.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===art}">${n}</button>`).join('');
-$('arten').onclick=e=>{const b=e.target.closest('button');if(!b)return;art=b.dataset.k;[...$('arten').children].forEach(k=>k.setAttribute('aria-pressed',k===b));start(W/2,Y*.46,art)};
+$('arten').onclick=e=>{const b=e.target.closest('button');if(!b)return;art=b.dataset.k;[...$('arten').children].forEach(k=>k.setAttribute('aria-pressed',k===b));start(W/2,Y*.46,art);teile(.5,.46,art)};
 // Zielpunkte von Formen (-1 bis 1), aus denen die Funken fliegen
 const eck=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,q=i%2?.42:1;return[Math.sin(a)*q,-Math.cos(a)*q]});
 const PUNKTE={herz:Array.from({length:64},(_,i)=>{const a=i/64*6.283;return[Math.sin(a)**3,-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16]}),
@@ -222,7 +234,13 @@ const male=z=>{const k=Math.min(3,(z-lz)/16.7||1);lz=z;X.clearRect(0,0,W,Y);
  X.lineWidth=2.2;X.lineCap='round';fun=fun.filter(p=>{p.a*=.982**k;p.b=p.b*.982**k+p.g*k;p.x+=p.a*k;p.y+=p.b*k;p.z-=p.d*k;if(p.z<=0)return false;X.globalAlpha=Math.min(1,p.z*1.5);const l=p.l||4,e=p.x-p.a*l-.6,o=p.y-p.b*l-.6;X.beginPath();X.moveTo(p.x,p.y);X.lineTo(e,o);if(p.k){X.lineWidth=6;X.strokeStyle='#ffd400';X.stroke();X.lineWidth=3.6}else X.lineWidth=p.w||2.4;X.strokeStyle=p.f;X.stroke();return true});X.globalAlpha=1;
  if(rak.length||fun.length)requestAnimationFrame(male);else{an=false;H.classList.remove('knallt')}};
 const los=()=>{if(!an){an=true;H.classList.add('knallt');lz=performance.now();requestAnimationFrame(male)}};
-H.addEventListener('click',e=>{if(e.target===$('ton'))return;const r=H.getBoundingClientRect();const x=e.clientX-r.left,y=Math.min(e.clientY-r.top,Y*.62);start(x,y,art);if(Date.now()>=ZIEL)for(let i=1;i<5;i++)setTimeout(()=>start(W*(.06+Math.random()*.88),Y*(.1+Math.random()*.45),art==='jahr'?'bunt':art),i*170)});
+H.addEventListener('click',e=>{if(e.target===$('ton'))return;const r=H.getBoundingClientRect();const x=e.clientX-r.left,y=Math.min(e.clientY-r.top,Y*.62);start(x,y,art);teile(x/W,y/Y,art);if(Date.now()>=ZIEL)for(let i=1;i<5;i++)setTimeout(()=>start(W*(.06+Math.random()*.88),Y*(.1+Math.random()*.45),art==='jahr'?'bunt':art),i*170)});
+
+// Gemeinsamer Himmel. Die Grenzen je Gerät halten die kostenlose Datenbank frei.
+let tz=0;const topf=k=>'silvester-'+k+(neujahr()?'-neu':'-alt'),zaehl=(k,max)=>{const n=lade(topf(k),0);if(n>=max)return false;merke(topf(k),n+1);return true};
+const teile=(x,y,a)=>{const z=Date.now();if(z-tz<4000||!zaehl('teil',40))return;tz=z;try{NETZ.senden('himmel',{a,x:Math.round(x*1000)/1000,y:Math.round(y*1000)/1000}).catch(()=>{})}catch{}};
+{let ab=null,tot=false,aus=0;const F=$('fremd'),zu=()=>{if(ab){ab();ab=null}},auf=()=>{if(ab||tot||document.hidden)return;try{ab=NETZ.himmel(d=>{if(!ARTEN.some(a=>a[0]===d.a)||!(d.x>=0&&d.x<=1&&d.y>=0&&d.y<=1))return;if(!zaehl('empf',250)){tot=true;setTimeout(zu);return}if(scrollY>Y)return;start(d.x*W,Math.min(d.y,.62)*Y,d.a);F.textContent='Diese Rakete schickt ein anderer Gast!';F.hidden=false;clearTimeout(aus);aus=setTimeout(()=>F.hidden=true,3500)},()=>{ab=null;tot=true})}catch{tot=true}};
+document.addEventListener('visibilitychange',()=>document.hidden?zu():auf());setTimeout(auf,600)}
 
 // Countdown
 let vorbei=null;const zw=n=>String(n).padStart(2,'0');
@@ -260,18 +278,37 @@ let g=0,i=-1,an=false;$('drehen').onclick=()=>{if(an)return;an=true;let z;do z=z
  setTimeout(()=>{const b=document.createElement('b');b.textContent=A[z][0];$('radtext').replaceChildren(b,A[z][1]);$('drehen').disabled=false;$('drehen').textContent='Nächster, bitte!';an=false;ok('rad')},ruhig?50:4300)}}
 
 // Gemeinsame Bestenliste für alle Besucher (Firestore). Pro Vorname zählt der beste Wert
+const LISTEN={};let wertung=()=>{};const ich=()=>lade('silvester-name','');
 const brett=({id,liste,fmt,spiel,neuesSpiel})=>{let l=[],wert=null,neu=null,da=false,fehler=false;const B=$(id);
  B.innerHTML=`<form id="${id}-f" hidden><label for="${id}-n">Dein Vorname für die Bestenliste</label><input id="${id}-n" maxlength="16" autocomplete="off" required><button>Eintragen</button></form><h3>Bestenliste</h3><ol></ol><p class="info" role="status"></p><button type="button" class="kopie">Freunde herausfordern</button><small>Alle Besucher sehen dieselbe Liste. Gespeichert werden nur dein Vorname und dein Ergebnis.</small>`;
  const f=B.querySelector('form'),i=B.querySelector('input'),o=B.querySelector('ol'),k=B.querySelector('.kopie'),info=B.querySelector('.info');
  const alle=()=>{const m=new Map();l.forEach(e=>{const s=e.n.toLowerCase();if(!m.has(s)||m.get(s).p<e.p)m.set(s,e)});return[...m.values()].sort((a,b)=>b.p-a.p).slice(0,10)};
  const zeig=()=>{o.replaceChildren();const a=alle();if(!a.length){const li=document.createElement('li');li.textContent=fehler?'Die Bestenliste ist gerade nicht erreichbar.':da?'Noch leer. Wer trägt sich als Erstes ein?':'Bestenliste wird geladen …';o.append(li)}a.forEach((e,j)=>{const li=document.createElement('li'),p=document.createElement('b'),n=document.createElement('span'),w=document.createElement('b');p.textContent=j+1+'.';n.textContent=e.n;w.textContent=fmt(e.p);if(neu&&e.n===neu.n&&e.p===neu.p)li.className='ich';li.append(p,n,w);o.append(li)})};
- f.onsubmit=async e=>{e.preventDefault();const n=i.value.trim().slice(0,16),p=wert;if(!n||p===null)return;neu={n,p};wert=null;f.hidden=true;info.textContent='';try{await NETZ.eintragen(liste,n,p);const b=l.find(e=>e.n.toLowerCase()===n.toLowerCase()&&e.p>p);info.textContent=b?'Gespeichert. Dein bester Wert bleibt aber stehen.':'Du bist eingetragen!'}catch{neu=null;wert=p;f.hidden=false;info.textContent='Das hat nicht geklappt. Bitte prüf deine Verbindung und versuch es noch einmal.'}zeig()};
+ f.onsubmit=async e=>{e.preventDefault();const n=i.value.trim().slice(0,16),p=wert;if(!n||p===null)return;neu={n,p};wert=null;f.hidden=true;info.textContent='';try{await NETZ.eintragen(liste,n,p);merke('silvester-name',n);ok('krone');const b=l.find(e=>e.n.toLowerCase()===n.toLowerCase()&&e.p>p);info.textContent=b?'Gespeichert. Dein bester Wert bleibt aber stehen.':'Du bist eingetragen!'}catch{neu=null;wert=p;f.hidden=false;info.textContent='Das hat nicht geklappt. Bitte prüf deine Verbindung und versuch es noch einmal.'}zeig()};
  k.onclick=async()=>{const a=alle()[0],t=`${a?`${spiel}: ${a.n} führt mit ${fmt(a.p)}. Schaffst du mehr?`:`${spiel}: Hol dir den ersten Platz!`}\n${location.origin+location.pathname}`;try{await navigator.clipboard.writeText(t);k.textContent='Kopiert, jetzt in WhatsApp einfügen'}catch{info.textContent=t}};
- zeig();try{NETZ.hoere(liste,d=>{da=true;fehler=false;l=d.filter(e=>typeof e.n==='string'&&Number.isFinite(e.p));zeig()},()=>{fehler=true;if(neuesSpiel&&!da)B.hidden=true;zeig()})}catch{fehler=true;zeig()}
+ zeig();try{NETZ.hoere(liste,d=>{da=true;fehler=false;l=d.filter(e=>typeof e.n==='string'&&Number.isFinite(e.p));LISTEN[liste]=l;zeig();wertung()},()=>{fehler=true;if(neuesSpiel&&!da)B.hidden=true;zeig()})}catch{fehler=true;zeig()}
  setTimeout(()=>{if(!da){fehler=true;zeig()}},12000);
- return{biete(w){const a=alle();if(w>0&&(a.length<10||w>a[a.length-1].p)){wert=w;info.textContent='';f.hidden=false}},zu(){f.hidden=true;wert=null}}};
+ return{biete(w){const m=ich().toLowerCase(),e=l.filter(e=>m&&e.n.toLowerCase()===m).reduce((a,e)=>Math.max(a,e.p),0);if(w>e){i.value=i.value||ich();wert=w;info.textContent='';f.hidden=false}},zu(){f.hidden=true;wert=null}}};
 const bK=brett({id:'bk',liste:'korken',fmt:w=>w.toFixed(1).replace('.',',')+' m',spiel:'Korkenschießen'}),bQ=brett({id:'bq',liste:'quiz',fmt:p=>p+' von 8',spiel:'Silvesterquiz'}),
  bS=brett({id:'bs',liste:'stopp',neuesSpiel:1,fmt:p=>((3000-p)/1000).toFixed(3).replace('.',',')+' s daneben',spiel:'Countdown im Kopf'}),bB=brett({id:'bb',liste:'blitz',neuesSpiel:1,fmt:p=>p+(p===1?' Punkt':' Punkte'),spiel:'Raketenblitz'}),bM=brett({id:'bm',liste:'paare',neuesSpiel:1,fmt:p=>p>100?200-p+' Züge (Profi)':100-p+' Züge',spiel:'Glückspaare'});
+
+// Silvesterkrone: bestes Ergebnis je Spiel auf 100 Punkte umgerechnet. Um Mitternacht (deutscher Zeit) steht fest, wer sie bekommt.
+{const SCHLUSS=Date.UTC(2026,11,31,23),PKT={korken:p=>p/.92,quiz:p=>p*12.5,stopp:p=>p/30,blitz:p=>p/3,paare:p=>p>100?100-3*(190-p):70-2*(90-p)},KR='<svg viewBox="0 0 130 84" aria-hidden="true"><path d="M10 82L4 20L36 44L65 6L94 44L126 20L120 82Z" fill="#c93a2b"/></svg>';
+const rang=bis=>{const m=new Map();Object.entries(PKT).forEach(([k,f])=>(LISTEN[k]||[]).forEach(e=>{if(e.t>=bis)return;const s=e.n.trim().toLowerCase(),q=Math.max(1,Math.min(100,Math.round(f(e.p))));if(!m.has(s))m.set(s,{n:e.n,g:{}});const g=m.get(s).g;g[k]=Math.max(g[k]||0,q)}));return[...m.values()].map(e=>({n:e.n,z:Object.keys(e.g).length,p:Object.values(e.g).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.p-a.p)};
+const sieger=r=>r.filter(e=>e.p===r[0].p).map(e=>e.n).join(' und ');let gekroent=false;
+wertung=()=>{if(!Object.keys(PKT).every(k=>LISTEN[k]))return;const neu=$('krone').hidden,z=Date.now()>=SCHLUSS,r=rang(z?SCHLUSS:Infinity),o=$('krliste');$('krone').hidden=false;if(neu)haken();o.replaceChildren();
+ if(!r.length){const li=document.createElement('li');li.textContent=z?'Niemand hat rechtzeitig gespielt.':'Noch leer. Spiel ein Spiel und trag dich ein.';o.append(li)}
+ r.slice(0,10).forEach((e,i)=>{const li=document.createElement('li'),a=document.createElement('b'),n=document.createElement('span'),s=document.createElement('small'),p=document.createElement('b');if(!i)a.innerHTML=KR;else a.textContent=i+1+'.';n.textContent=e.n;s.textContent=`${e.z} von 5 Spielen`;n.append(' ',s);p.textContent=e.p+' P.';li.append(a,n,p);o.append(li)});
+ $('krtext').textContent=z?(r.length?`Um Mitternacht gekrönt: ${sieger(r)}! Die Wertung steht fest, in den einzelnen Spielen könnt ihr weiter Rekorde jagen.`:''):r.length?`Im Moment trägt ${sieger(r)} die Krone. Um Mitternacht steht fest, wer sie behält.`:'Um Mitternacht steht fest, wer die Krone bekommt.';
+ const E=$('ehre');E.hidden=!(z&&r.length);if(r.length)E.textContent=`Die Silvesterkrone geht an ${sieger(r)}`;gekroent=z};
+$('ehre').onclick=e=>{e.stopPropagation();$('krone').scrollIntoView()};
+setInterval(()=>{if(!gekroent&&Date.now()>=SCHLUSS)wertung()},1000)}
+
+// Wunschwand
+{const W=$('wand'),I=$('wi');$('wn').value=ich();const zeig=d=>{const neu=$('wunsch').hidden;$('wunsch').hidden=false;if(neu)haken();const g=d.filter(e=>typeof e.w==='string'&&typeof e.n==='string');W.replaceChildren(...(g.length?g:[{w:'Hier ist noch Platz für den allerersten Wunsch.',n:'Sabine & Mike'}]).map(e=>{const li=document.createElement('li'),b=document.createElement('b');li.textContent=e.w;b.textContent=e.n;li.append(b);return li}))};
+try{NETZ.wuensche(zeig,()=>{})}catch{}
+$('wf').onsubmit=async e=>{e.preventDefault();const w=$('wt').value.trim().slice(0,120),n=$('wn').value.trim().slice(0,16),B=$('wf').querySelector('button');if(!w||!n)return;if(/https?:|www\./i.test(w)){I.textContent='Links können hier nicht aufgehängt werden.';return}if(lade('silvester-wuensche',0)>=5){I.textContent='Du hast schon fünf Wünsche aufgehängt. Lass den anderen noch etwas Platz!';return}
+ B.disabled=true;I.textContent='';try{await NETZ.senden('wuensche',{n,w});merke('silvester-wuensche',lade('silvester-wuensche',0)+1);merke('silvester-name',n);$('wt').value='';I.textContent='Dein Wunsch hängt an der Wand!';ok('wunsch')}catch{I.textContent='Das hat nicht geklappt. Bitte versuch es gleich noch einmal.'}B.disabled=false}}
 
 // Countdown im Kopf: drei Zielzeiten blind treffen
 {let t0=0,runde=0,sum=0,ziel=5;const Z=$('zeit'),K=$('sknopf'),I=$('sinfo'),f=(v,n=2)=>v.toFixed(n).replace('.',',');
