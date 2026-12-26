@@ -30,7 +30,7 @@ header canvas{height:100%}header #stadt{height:42%;width:auto;aspect-ratio:3;lef
 .kopf h1{font-size:clamp(32px,7.6vw,56px)}
 .kopf p{margin:10px auto 0;max-width:36ch;text-wrap:balance}
 #alter{margin:clamp(14px,2.6vh,26px) auto 0}#alter b{display:block;font:400 clamp(72px,22vw,150px)/1 Limelight,Georgia,serif;color:#ffe2a8}
-#fremd{position:absolute;left:14px;bottom:20px;z-index:3;margin:0;max-width:calc(100% - 150px);padding:10px 14px;border-radius:10px;background:#1d0615;color:#ffe2a8;font-weight:600;font-size:15px;text-align:left}#ehre{margin-top:6px;pointer-events:auto;position:relative;z-index:2;background:#ffd400;color:var(--wein)}
+#fremd{position:absolute;left:14px;bottom:76px;z-index:3;margin:0;max-width:calc(100% - 28px);padding:10px 14px;border-radius:10px;background:#1d0615;color:#ffe2a8;font-weight:600;font-size:15px;text-align:left}#ehre{margin-top:6px;pointer-events:auto;position:relative;z-index:2;background:#ffd400;color:var(--wein)}
 #unter{transition:opacity .4s}.knallt #unter{opacity:.12}
 #uhr{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);margin:clamp(18px,3.4vh,34px) auto 0;max-width:680px}
 #uhr div{flex:1;padding:10px 0 8px;background:#1d0615b8;border-radius:10px}
@@ -44,7 +44,7 @@ header canvas{height:100%}header #stadt{height:42%;width:auto;aspect-ratio:3;lef
 <div class="kopf"><h1 id="titel">Bald ist 2027</h1>
 <div id="uhr" role="timer" aria-label="Countdown bis Neujahr"><div><b id="u0">0</b><span>Tage</span></div><div><b id="u1">00</b><span>Std</span></div><div><b id="u2">00</b><span>Min</span></div><div><b id="u3">00</b><span>Sek</span></div></div>
 <div id="alter" hidden><b>2027</b><span id="alt2"></span></div><p id="unter">Sabine &amp; Mike wünschen einen guten Rutsch. Tipp in den Himmel über Dortmund!</p><button id="ehre" hidden></button></div>
-<p id="fremd" role="status" hidden></p><div id="zehn" hidden></div><button id="ton">Ton an</button></header>
+<p id="fremd" role="status" hidden></p><div id="zehn" hidden></div><button id="ton">Unser Lied abspielen</button></header>
 <style>
 nav{background:var(--wein);padding:22px max(5vw,18px);color:#fff6e6}
 nav>div{max-width:1080px;margin:auto}
@@ -161,7 +161,7 @@ footer{background:var(--wein);color:#fff6e6;text-align:center;padding:44px 18px 
 </style>
 <section class="band" id="welt"><div><div><h2>Wo knallt es zuerst?</h2><p>Neujahr wandert einmal um die Erde. Die Uhrzeiten zeigen, wann es dort nach deiner Uhr so weit ist. Jedes Mal ein guter Grund zum Anstoßen.</p><p id="naechst"></p></div><ol id="orte"></ol></div></section>
 <footer><p>Kommt gut rüber!<br>Sabine &amp; Mike</p></footer>
-<audio id="musik" src="musik.mp3" loop preload="auto"></audio>
+<audio id="musik" src="lied.mp3" loop preload="metadata"></audio>
 <script src="netz.js?3"></script>
 <script>{
 const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,ZIEL=+new Date(2027,0,1);
@@ -180,7 +180,7 @@ $('menue').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefau
 // Ton
 let laut=false;const musik=$('musik'),pool=Array.from({length:5},()=>{const a=new Audio('knall.mp3');a.preload='auto';return a}),plopp=new Audio('korken.mp3');let pi=0;
 const knall=()=>{if(!laut)return;const a=pool[pi++%5];a.currentTime=0;a.volume=.35+Math.random()*.4;a.play().catch(()=>{})};
-$('ton').onclick=e=>{e.stopPropagation();laut=!laut;$('ton').textContent=laut?'Ton aus':'Ton an';if(laut){musik.play().catch(()=>{});[...pool,plopp].forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}else musik.pause()};
+$('ton').onclick=e=>{e.stopPropagation();laut=!laut;$('ton').textContent=laut?'Ton aus':'Unser Lied abspielen';if(laut){musik.play().catch(()=>{});[...pool,plopp].forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}else musik.pause()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musik.pause();else if(laut)musik.play().catch(()=>{})});
 
 // Dortmund bei Nacht: U-Turm, Stadion, Reinoldikirche mit echter Uhrzeit, Florianturm, Petrikirche. Wichtiges liegt in der Mitte, damit es auch aufs Handy passt
