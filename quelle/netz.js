@@ -12,3 +12,5 @@ export const eintragen=(name,n,p)=>senden(name,{n,p});
 export const stimmen=(neu,fehler)=>lauschen('stimmen','t',200,neu,fehler);
 // Prüft, ob eine Liste gelesen werden darf
 export const frei=name=>getDocs(query(collection(db,name),limit(1)));
+export const prosten=(neu,fehler)=>lauschen('prost','t',200,neu,fehler);
+export const tipps=(neu,fehler)=>lauschen('tipps','t',200,neu,fehler);

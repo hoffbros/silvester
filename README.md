@@ -6,4 +6,6 @@ Seite: https://hoffbros.github.io/silvester/
 - `index.html`: die komplette Seite
 - `lied.mp3`, `lied2.mp3`: „Einen guten Rutsch“ in zwei Versionen von Sabine & Mike, `-ohne` ist jeweils das Playback für den Karaoke-Modus
 - `netz.js`: gebündelte Firestore-Anbindung der Bestenlisten (Quelle: `quelle/netz.js`)
+- `prost.mp3`: Gläserklingen
+- Aufbau: fünf Bereiche (`SEITEN` im Skript), Partymodus auch direkt über `?party`
 - Schriften Figtree, Limelight und Kalam stehen unter der SIL Open Font License
