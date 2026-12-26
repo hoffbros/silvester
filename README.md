@@ -1,1 +1,8 @@
-# silvester
+# Silvester 2026/27
+
+Countdown, Feuerwerk über Dortmund und kleine Spiele von Sabine & Mike.
+Seite: https://hoffbros.github.io/silvester/
+
+- `index.html`: die komplette Seite
+- `netz.js`: gebündelte Firestore-Anbindung der Bestenlisten (Quelle: `quelle/netz.js`)
+- Schriften Figtree und Limelight stehen unter der SIL Open Font License
