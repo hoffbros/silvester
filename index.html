@@ -29,6 +29,7 @@ header canvas{height:100%}header #stadt{height:42%;width:auto;aspect-ratio:3;lef
 .kopf{position:relative;padding:max(26px,5vh) 18px 0;pointer-events:none}
 .kopf h1{font-size:clamp(32px,7.6vw,56px)}
 .kopf p{margin:10px auto 0;max-width:36ch;text-wrap:balance}
+#alter{margin:clamp(14px,2.6vh,26px) auto 0}#alter b{display:block;font:400 clamp(72px,22vw,150px)/1 Limelight,Georgia,serif;color:#ffe2a8}
 #unter{transition:opacity .4s}.knallt #unter{opacity:.12}
 #uhr{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);margin:clamp(18px,3.4vh,34px) auto 0;max-width:680px}
 #uhr div{flex:1;padding:10px 0 8px;background:#1d0615b8;border-radius:10px}
@@ -41,7 +42,7 @@ header canvas{height:100%}header #stadt{height:42%;width:auto;aspect-ratio:3;lef
 <canvas id="fw" aria-hidden="true"></canvas><svg id="stadt" preserveAspectRatio="xMidYMax slice" viewBox="0 0 900 300" aria-hidden="true"></svg>
 <div class="kopf"><h1 id="titel">Bald ist 2027</h1>
 <div id="uhr" role="timer" aria-label="Countdown bis Neujahr"><div><b id="u0">0</b><span>Tage</span></div><div><b id="u1">00</b><span>Std</span></div><div><b id="u2">00</b><span>Min</span></div><div><b id="u3">00</b><span>Sek</span></div></div>
-<p id="unter">Sabine &amp; Mike wünschen einen guten Rutsch. Tipp in den Himmel über Dortmund!</p></div>
+<div id="alter" hidden><b>2027</b><span id="alt2"></span></div><p id="unter">Sabine &amp; Mike wünschen einen guten Rutsch. Tipp in den Himmel über Dortmund!</p></div>
 <div id="zehn" hidden></div><button id="ton">Ton an</button></header>
 <style>
 nav{background:var(--wein);padding:22px max(5vw,18px);color:#fff6e6}
@@ -62,7 +63,7 @@ nav a.ok::before{background:#ffe2a8 url("data:image/svg+xml,%3Csvg xmlns='http:/
 @media(max-width:700px){#wahl div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <section id="wahl" aria-label="Rakete wählen"><p>Welche Rakete soll hoch?</p><div id="arten"></div></section>
-<nav aria-label="Beschäftigungen"><div><p id="stand">Sieben Dinge für die Zeit bis Mitternacht</p><ul id="menue"></ul></div></nav>
+<nav aria-label="Beschäftigungen"><div><p id="stand">Zehn Dinge für die Zeit bis Mitternacht</p><ul id="menue"></ul></div></nav>
 <style>
 #wachs{background:var(--minze)}
 #schale{display:block;width:100%;max-width:460px;margin:auto;cursor:pointer}
@@ -94,9 +95,31 @@ nav a.ok::before{background:#ffe2a8 url("data:image/svg+xml,%3Csvg xmlns='http:/
 #korken button,#kapsel button{background:#ffe2a8;color:var(--wein)}
 #kf{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #kbox{align-self:start}.brett{margin-top:20px}.brett form{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:16px;border-radius:12px;background:#ffe2a8;color:var(--wein)}.brett label{flex:1 1 100%;font-weight:600}.brett input{flex:1 1 140px;width:auto}.brett h3{margin:0 0 8px;font:600 20px/1.3 Figtree,sans-serif}.brett ol{list-style:none;margin:0;padding:0}.brett li{display:flex;gap:12px;padding:8px 14px;border-radius:8px}.brett li:nth-child(odd){background:#4a1029}.brett span{flex:1;overflow-wrap:anywhere}.brett li.ich{background:var(--minze)!important;color:var(--wein)}.brett small{display:block;margin-top:10px;font-size:14px}.brett .kopie{margin-top:12px}#korken .brett form button{background:var(--wein);color:#fff6e6}#quiz .brett li:nth-child(odd){background:#fff}</style>
-<section class="band" id="korken"><div><div id="kbox"><h2>Lass den Korken fliegen</h2><p>Zweimal tippen: erst der Winkel, dann der Druck. Aber nicht übertreiben, sonst schäumt die Flasche über.</p>
+<section class="band" id="korken"><div><div id="kbox"><h2>Lass den Korken fliegen</h2><p>Zweimal tippen: erst der Winkel, dann der Druck. Achte auf den Wind, er wechselt bei jedem Schuss und verschiebt den besten Winkel. Und nicht übertreiben, sonst schäumt die Flasche über.</p>
 </div>
 <div><canvas id="kf" tabindex="0" role="button" aria-label="Korkenspiel, tippen oder Leertaste drücken"></canvas><div class="brett" id="bk"></div></div></div></section>
+<style>
+#stopp{background:var(--minze)}#blitz{background:#3d0f25;color:#fff6e6}#paare{background:var(--rot);color:#fff6e6}
+#stopp .brett li:nth-child(odd){background:#b9ebde}#paare .brett li:nth-child(odd){background:#8c2219}
+#stopp .brett form button,#paare .brett form button,#blitz .brett form button{background:var(--wein);color:#fff6e6}
+#blitz button.k,#blitz .kopie{background:#ffe2a8;color:var(--wein)}
+#zeit{padding:34px 10px;border-radius:14px;background:var(--wein);color:#ffe2a8;text-align:center;font:400 clamp(56px,17vw,96px)/1 Limelight,Georgia,serif}
+#stopp .k{width:100%;min-height:72px;margin-top:14px;font-size:20px;touch-action:manipulation}#sinfo{min-height:3.2em;margin:12px 0 0}
+#bfeld{position:relative;height:380px;overflow:hidden;border-radius:14px;background:linear-gradient(#1d0615,#7a2036);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bfeld .z{position:absolute;width:66px;height:66px;padding:0;background:none!important;border-radius:50%;animation:auf .12s ease-out}@keyframes auf{from{transform:scale(.3)}}
+#bfeld .z svg,#kart svg{display:block;width:100%;height:100%;pointer-events:none}
+#bfeld .weg{pointer-events:none;color:#ffe2a8;font:600 22px/66px Figtree,sans-serif;text-align:center}
+#btafel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:#1d0615c9;z-index:2}#btafel p{margin:0}#btafel b{font:400 34px/1.1 Limelight,serif}
+#bregel{position:absolute;inset:8px 0 auto;z-index:1;text-align:center;font-weight:600;font-size:18px;pointer-events:none}#bkopf{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600}
+#kart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#kart button{aspect-ratio:1;height:auto;padding:10%;border-radius:10px;background:var(--wein);touch-action:manipulation}#kart button.o{background:var(--sekt)}#kart button.p{background:var(--minze)}#kart button:not(.o):not(.p) svg{visibility:hidden}
+#pinfo{margin:12px 0}#kart button.t{outline:4px solid #ffd400;outline-offset:-4px}
+</style>
+<section class="band" id="blitz"><div><div><h2>Raketenblitz</h2><p>Drei Level zu je 15 Sekunden. Erst nur schnell sein, dann fliegen die Raketen, und zum Schluss zählt nur noch die angesagte Farbe. Treffer in Folge bringen bis zu vierfache Punkte, ein Fehler löscht die Serie.</p></div>
+<div><div id="bkopf"><span id="bp">0 Punkte</span><span id="bk2">Serie ×1</span><span id="bz">45 s</span></div><div id="bfeld"><div id="bregel" aria-live="polite"></div><div id="btafel"><b id="bt">Schnelle Finger?</b><p id="bx">Die Raketen werden immer flinker.</p><button class="k" id="bstart">Los geht's</button></div></div><div class="brett" id="bb"></div></div></div></section>
+<section class="band" id="stopp"><div><div><h2>Countdown im Kopf</h2><p>Drei Runden, drei Zielzeiten. Nach zwei Sekunden verschwindet die Uhr, in Runde drei siehst du sie gar nicht. Die Abweichungen werden addiert.</p></div>
+<div><div id="zeit" role="timer">0,00</div><button class="k" id="sknopf">Start</button><p id="sinfo" aria-live="polite"></p><div class="brett" id="bs"></div></div></div></section>
+<section class="band" id="paare"><div><div><h2>Glückspaare</h2><p>Finde alle acht Paare mit möglichst wenigen Zügen. Ein Zug sind zwei aufgedeckte Karten. Bei „Profi“ vertauscht ein Kobold nach jedem dritten Zug zwei verdeckte Karten.</p><p id="pinfo" aria-live="polite">Noch kein Zug</p><button id="pneu">Normal starten</button> <button id="pprofi">Profi starten</button></div>
+<div><div id="kart"></div><div class="brett" id="bm"></div></div></div></section>
 <style>
 #quiz{background:var(--sekt)}
 #ant{display:grid;gap:10px}#ant button{text-align:left;background:#fff;color:var(--wein);box-shadow:inset 0 0 0 2px var(--wein);padding:10px 18px}
@@ -136,9 +159,9 @@ const name=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}
 let wer=name();
 
 // Menü mit Haken
-const dinge=[['wachs','Wachsgießen'],['runde','Fragen für die Runde'],['rad','Glücksrad'],['korken','Korken fliegen lassen'],['quiz','Silvesterquiz'],['kapsel','Zeitkapsel'],['welt','Neujahr weltweit']],fertig=new Set(lade('silvester-ok',[]));
+const dinge=[['wachs','Wachsgießen'],['runde','Fragen für die Runde'],['rad','Glücksrad'],['korken','Korken fliegen lassen'],['blitz','Raketenblitz'],['stopp','Countdown im Kopf'],['paare','Glückspaare'],['quiz','Silvesterquiz'],['kapsel','Zeitkapsel'],['welt','Neujahr weltweit']],fertig=new Set(lade('silvester-ok',[]));
 $('menue').innerHTML=dinge.map(([i,n])=>`<li><a href="#${i}" id="m-${i}">${n}</a></li>`).join('');
-const haken=()=>{dinge.forEach(([i])=>$('m-'+i).classList.toggle('ok',fertig.has(i)));const n=dinge.filter(d=>fertig.has(d[0])).length;$('stand').textContent=!n?'Sieben Dinge für die Zeit bis Mitternacht':n<7?`${n} von 7 geschafft. Was kommt als Nächstes?`:'Alles geschafft! Jetzt fehlt nur noch Mitternacht.'};
+const neujahr=()=>Date.now()>=ZIEL;const haken=()=>{dinge.forEach(([i])=>$('m-'+i).classList.toggle('ok',fertig.has(i)));const n=dinge.filter(d=>fertig.has(d[0])).length;$('stand').textContent=!n?(neujahr()?'Zehn Dinge für die Neujahrsnacht':'Zehn Dinge für die Zeit bis Mitternacht'):n<10?`${n} von 10 geschafft. Was kommt als Nächstes?`:neujahr()?'Alles geschafft! Zeit für die Rekordjagd.':'Alles geschafft! Jetzt fehlt nur noch Mitternacht.'};
 const ok=i=>{if(!fertig.has(i)){fertig.add(i);merke('silvester-ok',[...fertig]);haken()}};haken();
 $('menue').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$(a.hash.slice(1)).scrollIntoView();if(a.hash==='#welt')ok('welt')};
 
@@ -207,8 +230,9 @@ const tick=()=>{const jetzt=new Date(),d=ZIEL-jetzt,s=Math.max(0,Math.ceil(d/100
  $('z1').setAttribute('transform',`rotate(${(jetzt.getHours()%12)*30+jetzt.getMinutes()/2} 450 160)`);$('z2').setAttribute('transform',`rotate(${jetzt.getMinutes()*6} 450 160)`);
  [Math.floor(s/86400),zw(Math.floor(s/3600)%24),zw(Math.floor(s/60)%60),zw(s%60)].forEach((v,i)=>{const e=$('u'+i);if(e.textContent!=v)e.textContent=v});
  $('zehn').hidden=!(s>0&&s<=10);if(s<=10)$('zehn').textContent=s;
+ if(d<=0){const m=Math.floor(-d/60000),h=Math.floor(m/60),t=Math.floor(h/24),e=(n,a,b)=>n+' '+(n===1?a:b);$('alt2').textContent=m<1?'ist gerade geboren!':'ist schon '+(t?e(t,'Tag','Tage')+(h%24?' und '+e(h%24,'Stunde','Stunden'):''):h?e(h,'Stunde','Stunden')+(m%60?' und '+e(m%60,'Minute','Minuten'):''):e(m,'Minute','Minuten'))+' alt'}
  const v=d<=0;if(v!==vorbei){if(v&&vorbei===false)scrollTo({top:0});vorbei=v;kopf();kapsel()}};
-const kopf=()=>{const v=vorbei;$('uhr').hidden=v;$('titel').textContent=v?`Frohes neues Jahr${wer?', '+wer:''}!`:wer?`${wer}, bald ist 2027`:'Bald ist 2027';$('unter').textContent=v?'2027 ist da! Sabine & Mike wünschen Gesundheit, Glück und ganz viele schöne Momente. Jetzt bist du dran: Tipp in den Himmel für das große Feuerwerk!':'Sabine & Mike wünschen einen guten Rutsch. Tipp in den Himmel über Dortmund!'};
+const kopf=()=>{const v=vorbei;$('uhr').hidden=v;$('alter').hidden=!v;haken();$('titel').textContent=v?`Frohes neues Jahr${wer?', '+wer:''}!`:wer?`${wer}, bald ist 2027`:'Bald ist 2027';$('unter').textContent=v?'Sabine & Mike wünschen Gesundheit, Glück und ganz viele schöne Momente. Jetzt bist du dran: Tipp in den Himmel für das große Feuerwerk!':'Sabine & Mike wünschen einen guten Rutsch. Tipp in den Himmel über Dortmund!'};
 addEventListener('hashchange',()=>{wer=name();kopf()});
 
 // Wachsgießen
@@ -236,21 +260,59 @@ let g=0,i=-1,an=false;$('drehen').onclick=()=>{if(an)return;an=true;let z;do z=z
  setTimeout(()=>{const b=document.createElement('b');b.textContent=A[z][0];$('radtext').replaceChildren(b,A[z][1]);$('drehen').disabled=false;$('drehen').textContent='Nächster, bitte!';an=false;ok('rad')},ruhig?50:4300)}}
 
 // Gemeinsame Bestenliste für alle Besucher (Firestore). Pro Vorname zählt der beste Wert
-const brett=({id,liste,fmt,spiel})=>{let l=[],wert=null,neu=null,da=false,fehler=false;const B=$(id);
+const brett=({id,liste,fmt,spiel,neuesSpiel})=>{let l=[],wert=null,neu=null,da=false,fehler=false;const B=$(id);
  B.innerHTML=`<form id="${id}-f" hidden><label for="${id}-n">Dein Vorname für die Bestenliste</label><input id="${id}-n" maxlength="16" autocomplete="off" required><button>Eintragen</button></form><h3>Bestenliste</h3><ol></ol><p class="info" role="status"></p><button type="button" class="kopie">Freunde herausfordern</button><small>Alle Besucher sehen dieselbe Liste. Gespeichert werden nur dein Vorname und dein Ergebnis.</small>`;
  const f=B.querySelector('form'),i=B.querySelector('input'),o=B.querySelector('ol'),k=B.querySelector('.kopie'),info=B.querySelector('.info');
  const alle=()=>{const m=new Map();l.forEach(e=>{const s=e.n.toLowerCase();if(!m.has(s)||m.get(s).p<e.p)m.set(s,e)});return[...m.values()].sort((a,b)=>b.p-a.p).slice(0,10)};
  const zeig=()=>{o.replaceChildren();const a=alle();if(!a.length){const li=document.createElement('li');li.textContent=fehler?'Die Bestenliste ist gerade nicht erreichbar.':da?'Noch leer. Wer trägt sich als Erstes ein?':'Bestenliste wird geladen …';o.append(li)}a.forEach((e,j)=>{const li=document.createElement('li'),p=document.createElement('b'),n=document.createElement('span'),w=document.createElement('b');p.textContent=j+1+'.';n.textContent=e.n;w.textContent=fmt(e.p);if(neu&&e.n===neu.n&&e.p===neu.p)li.className='ich';li.append(p,n,w);o.append(li)})};
  f.onsubmit=async e=>{e.preventDefault();const n=i.value.trim().slice(0,16),p=wert;if(!n||p===null)return;neu={n,p};wert=null;f.hidden=true;info.textContent='';try{await NETZ.eintragen(liste,n,p);const b=l.find(e=>e.n.toLowerCase()===n.toLowerCase()&&e.p>p);info.textContent=b?'Gespeichert. Dein bester Wert bleibt aber stehen.':'Du bist eingetragen!'}catch{neu=null;wert=p;f.hidden=false;info.textContent='Das hat nicht geklappt. Bitte prüf deine Verbindung und versuch es noch einmal.'}zeig()};
  k.onclick=async()=>{const a=alle()[0],t=`${a?`${spiel}: ${a.n} führt mit ${fmt(a.p)}. Schaffst du mehr?`:`${spiel}: Hol dir den ersten Platz!`}\n${location.origin+location.pathname}`;try{await navigator.clipboard.writeText(t);k.textContent='Kopiert, jetzt in WhatsApp einfügen'}catch{info.textContent=t}};
- zeig();try{NETZ.hoere(liste,d=>{da=true;fehler=false;l=d.filter(e=>typeof e.n==='string'&&Number.isFinite(e.p));zeig()},()=>{fehler=true;zeig()})}catch{fehler=true;zeig()}
+ zeig();try{NETZ.hoere(liste,d=>{da=true;fehler=false;l=d.filter(e=>typeof e.n==='string'&&Number.isFinite(e.p));zeig()},()=>{fehler=true;if(neuesSpiel&&!da)B.hidden=true;zeig()})}catch{fehler=true;zeig()}
  setTimeout(()=>{if(!da){fehler=true;zeig()}},12000);
  return{biete(w){const a=alle();if(w>0&&(a.length<10||w>a[a.length-1].p)){wert=w;info.textContent='';f.hidden=false}},zu(){f.hidden=true;wert=null}}};
-const bK=brett({id:'bk',liste:'korken',fmt:w=>w.toFixed(1).replace('.',',')+' m',spiel:'Korkenschießen'}),bQ=brett({id:'bq',liste:'quiz',fmt:p=>p+' von 8',spiel:'Silvesterquiz'});
+const bK=brett({id:'bk',liste:'korken',fmt:w=>w.toFixed(1).replace('.',',')+' m',spiel:'Korkenschießen'}),bQ=brett({id:'bq',liste:'quiz',fmt:p=>p+' von 8',spiel:'Silvesterquiz'}),
+ bS=brett({id:'bs',liste:'stopp',neuesSpiel:1,fmt:p=>((3000-p)/1000).toFixed(3).replace('.',',')+' s daneben',spiel:'Countdown im Kopf'}),bB=brett({id:'bb',liste:'blitz',neuesSpiel:1,fmt:p=>p+(p===1?' Punkt':' Punkte'),spiel:'Raketenblitz'}),bM=brett({id:'bm',liste:'paare',neuesSpiel:1,fmt:p=>p>100?200-p+' Züge (Profi)':100-p+' Züge',spiel:'Glückspaare'});
+
+// Countdown im Kopf: drei Zielzeiten blind treffen
+{let t0=0,runde=0,sum=0,ziel=5;const Z=$('zeit'),K=$('sknopf'),I=$('sinfo'),f=(v,n=2)=>v.toFixed(n).replace('.',',');
+const bereit=()=>{ziel=[5,10,7+zufall(13)/2][runde];K.textContent=`Runde ${runde+1} starten: Ziel ${f(ziel)} s`};
+const lauf=()=>{if(!t0)return;const s=(performance.now()-t0)/1000;Z.textContent=runde<2&&s<2?f(s):'?';if(s>30){stopp();return}requestAnimationFrame(lauf)};
+const stopp=()=>{const s=(performance.now()-t0)/1000,a=Math.round(Math.abs(s-ziel)*1000);t0=0;sum+=a;runde++;Z.textContent=f(s);const t=`${f(a/1000,3)} s ${s<ziel?'zu früh':'zu spät'}.`;if(runde<3){I.textContent=`${t} Bisher zusammen ${f(sum/1000,3)} s.`;bereit();return}
+ I.textContent=`${t} Gesamt ${f(sum/1000,3)} s daneben. ${sum<300?'Du bist eine Atomuhr!':sum<900?'Ganz starkes Zeitgefühl!':sum<2000?'Solide geschätzt.':'Da war wohl schon Sekt im Spiel.'}`;if(sum<3000)bS.biete(3000-sum);ok('stopp');runde=0;sum=0;bereit();K.textContent='Neuer Dreikampf: Ziel 5,00 s'};
+K.onclick=()=>{if(t0){stopp();return}if(!runde){bS.zu();sum=0}t0=performance.now();K.textContent=`Stopp bei ${f(ziel)} s!`;lauf()};bereit()}
+
+// Raketenblitz
+{const P=(c,d)=>`<svg viewBox="0 0 60 60"><path d="M30 44L26 58L30 53L34 58Z" fill="#ffc04d"/><path d="M20 36L11 48L22 45ZM40 36L49 48L38 45Z" fill="${d}"/><path d="M30 3Q42 14 41 32L38 46H22L19 32Q18 14 30 3Z" fill="${c}"/><path d="M30 3Q42 14 41 32L38 46H31Z" fill="${d}"/><circle cx="30" cy="24" r="6" fill="#fff6e6"/></svg>`,ART={r:[P('#ff5a45','#c93a2b'),1],g:[P('#ffd400','#e0a800'),3],b:[P('#8b8f98','#5b5f68'),-3]};
+ART.u=[P('#3fa7d6','#2478a0'),1];ART.m=[P('#4fc3a1','#1f7a68'),1];
+const F=$('bfeld'),FARBE={r:'rote',u:'blaue',m:'grüne'};let pk=0,serie=0,t0=0,tm=0,an=false,lvl=0,soll='r',wechsel=0;const mal=()=>Math.min(4,1+Math.floor(serie/5)),kopf=()=>{$('bp').textContent=pk+(pk===1?' Punkt':' Punkte');$('bk2').textContent='Serie ×'+mal()};
+const zeit=()=>(performance.now()-t0)/1000,fehler=()=>{serie=0;kopf()};
+const setz=()=>{if(!an)return;const z=zeit();if(z>44.4)return;const x=Math.random(),k=lvl<2?(x<.66?['r','u','m'][zufall(3)]:x<.78?'g':'b'):(x<.45?soll:x<.85?['r','u','m'].filter(f=>f!==soll)[zufall(2)]:x<.92?'g':'b'),b=document.createElement('button');b.className='z';b.tabIndex=-1;b.dataset.k=k;b.innerHTML=ART[k][0];const W=F.clientWidth-66,H=F.clientHeight-100,x0=Math.random()*W,y0=34+Math.random()*H,d=(k==='g'?1050:1500)-lvl*130-z*6;b.style.left=x0+'px';b.style.top=y0+'px';F.append(b);
+ if(lvl>0&&!ruhig)b.animate([{translate:'0 0'},{translate:`${Math.random()*W-x0}px ${34+Math.random()*H-y0}px`}],{duration:d*1.25,easing:'ease-in-out'});setTimeout(()=>b.remove(),d);tm=setTimeout(setz,600-lvl*70-z*3)};
+const ansage=t=>$('bregel').textContent=t;
+const uhr=()=>{if(!an)return;const z=zeit(),l=Math.min(2,Math.floor(z/15));$('bz').textContent=Math.max(0,Math.ceil(45-z))+' s';if(l!==lvl){lvl=l;F.querySelectorAll('.z').forEach(e=>e.remove());if(l===1)ansage('Level 2: Jetzt fliegen sie!')}
+ if(lvl===2&&z>=wechsel){const a=['r','u','m'].filter(f=>f!==soll);soll=a[zufall(2)];wechsel=z+5;ansage(`Level 3: Nur ${FARBE[soll]} und goldene!`)}
+ if(z<45){requestAnimationFrame(uhr);return}an=false;clearTimeout(tm);F.querySelectorAll('.z,.weg').forEach(e=>e.remove());ansage('');$('bt').textContent=pk+(pk===1?' Punkt':' Punkte');$('bx').textContent=pk>220?'Wahnsinn, was für Reflexe!':pk>110?'Richtig stark!':'Tipp: Lange Serien bringen am meisten.';$('bstart').textContent='Noch einmal';$('btafel').hidden=false;bB.biete(pk);ok('blitz')};
+F.addEventListener('pointerdown',e=>{if(!an)return;const b=e.target.closest('.z');if(!b||b.classList.contains('weg')){if(!b)fehler();return}e.preventDefault();const k=b.dataset.k,falsch=k==='b'||lvl===2&&k!==soll&&k!=='g';let w;if(falsch){w=-3;serie=0}else{serie++;w=ART[k][1]*mal()}pk=Math.max(0,pk+w);kopf();const m=document.createElement('div'),q=b.getBoundingClientRect(),f=F.getBoundingClientRect();m.className='z weg';m.style.left=q.left-f.left+'px';m.style.top=q.top-f.top+'px';m.textContent=w>0?'+'+w:'−3';b.remove();F.append(m);setTimeout(()=>m.remove(),420)});
+$('bstart').onclick=()=>{pk=serie=lvl=wechsel=0;kopf();bB.zu();an=true;t0=performance.now();ansage('Level 1: Alle bunten, keine grauen');$('btafel').hidden=true;setz();uhr()}}
+
+// Glückspaare
+{const S=[ '<path d="M30 6Q41 16 40 32L37 44H23L20 32Q19 16 30 6Z" fill="#c93a2b"/><path d="M20 34L12 46L22 43ZM40 34L48 46L38 43Z" fill="#8c2219"/><path d="M30 45L25 57L30 53L35 57Z" fill="#e0a800"/>',
+'<path d="M20 6H40L38 26Q36 34 32 35V50H40V54H20V50H28V35Q24 34 22 26Z" fill="#5fb3a0"/><path d="M22 14H38L37 25Q35 31 30 31T23 25Z" fill="#f4c65a"/>',
+'<path d="M30 5L37 22L55 23L41 35L46 53L30 43L14 53L19 35L5 23L23 22Z" fill="#e0a800"/>',
+'<circle cx="30" cy="30" r="24" fill="#2b0a1c"/><circle cx="30" cy="30" r="19" fill="#fff"/><path d="M30 31V15M30 31L38 20" stroke="#c93a2b" stroke-width="4" stroke-linecap="round"/>',
+'<path d="M30 30Q8 32 12 17Q20 8 30 30Q28 8 43 12Q52 20 30 30Q52 28 48 43Q40 52 30 30Q32 52 17 48Q8 40 30 30Z" fill="#1f7a68"/><path d="M31 31Q36 44 45 55" stroke="#1f7a68" stroke-width="4" fill="none"/>',
+'<path d="M30 54C2 34 6 10 20 10Q28 10 30 19Q32 10 40 10C54 10 58 34 30 54Z" fill="#e0465a"/>',
+'<circle cx="30" cy="30" r="24" fill="#ffd400"/><path d="M30 19L40 27L36 39H24L20 27ZM30 6L36 12H24ZM54 28L46 24L49 40ZM6 28L14 24L11 40ZM20 52L24 45L14 43ZM40 52L36 45L46 43Z" fill="#17181a"/>',
+'<path d="M14 8Q4 34 18 50H26L25 42Q16 32 22 11ZM46 8Q56 34 42 50H34L35 42Q44 32 38 11Z" fill="#7a5068"/><path d="M22 42H38V52H22Z" fill="#7a5068"/>'],N=['Rakete','Sektglas','Stern','Uhr','Kleeblatt','Herz','Ball','Hufeisen'];
+let auf=[],zug=0,fund=0,sperre=0,profi=false,getauscht=0;const K=$('kart');const neu=p=>{profi=p;clearTimeout(sperre);sperre=0;auf=[];zug=fund=getauscht=0;bM.zu();$('pinfo').textContent=(profi?'Profi: ':'')+'Noch kein Zug';const d=[...Array(16).keys()];for(let i=15;i>0;i--){const j=zufall(i+1);[d[i],d[j]]=[d[j],d[i]]}K.replaceChildren(...d.map((v,i)=>{const b=document.createElement('button');b.dataset.v=v>>1;b.setAttribute('aria-label',`Karte ${i+1}, verdeckt`);b.innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true">${S[v>>1]}</svg>`;return b}))};
+const zu=()=>{sperre=0;auf.forEach(b=>{b.classList.remove('o');b.setAttribute('aria-label','Karte verdeckt')});auf=[];if(profi&&zug%3===0&&zug!==getauscht){const v=[...K.children].filter(b=>!b.classList.contains('p'));if(v.length>3){getauscht=zug;const a=v.splice(zufall(v.length),1)[0],b=v[zufall(v.length)],m=document.createComment('');a.before(m);b.before(a);m.replaceWith(b);[a,b].forEach(x=>{x.classList.add('t');setTimeout(()=>x.classList.remove('t'),900)});$('pinfo').textContent=`${zug} Züge. Der Kobold hat zwei Karten vertauscht!`}}};
+K.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('p'))return;if(sperre){clearTimeout(sperre);zu()}if(auf.includes(b))return;b.classList.add('o');b.setAttribute('aria-label',N[b.dataset.v]);auf.push(b);if(auf.length<2)return;zug++;const [x,y]=auf;if(x.dataset.v===y.dataset.v){auf=[];fund++;x.className=y.className='p'}else sperre=setTimeout(zu,900);
+ $('pinfo').textContent=fund===8?`Geschafft in ${zug} Zügen!${zug<=12?' Das war Glück und Können.':''}`:`${zug} ${zug===1?'Zug':'Züge'}, ${fund} von 8 Paaren`;if(fund===8){if(zug<100)bM.biete((profi?100:0)+100-zug);ok('paare')}};$('pneu').onclick=()=>neu(false);$('pprofi').onclick=()=>neu(true);neu(false)}
+
 
 // Korken
 {const c=$('kf'),x=c.getContext('2d'),q=Math.min(devicePixelRatio||1,2),B=480,T=360;c.width=B*q;c.height=T*q;x.scale(q,q);
-let ph=0,win=45,dr=0,t0=performance.now(),k=null,weite=0,schaum=false,laeuft=false;
+let ph=0,wind=zufall(21)/10-1,win=45,dr=0,t0=performance.now(),k=null,weite=0,schaum=false,laeuft=false;
 const S=9,boden=T-46;
 const text=(s,X,Y,g,al='center')=>{x.font=`600 ${g}px Figtree,sans-serif`;x.textAlign=al;x.fillText(s,X,Y)};
 const mal=()=>{const cam=k?Math.max(0,k.x*S-B*.45):0;x.fillStyle='#7a2036';x.fillRect(0,0,B,T);x.fillStyle='#a83632';x.fillRect(0,T*.55,B,T);
@@ -260,13 +322,14 @@ const mal=()=>{const cam=k?Math.max(0,k.x*S-B*.45):0;x.fillStyle='#7a2036';x.fil
  const bx=70-cam;if(bx>-80){x.save();x.translate(bx-8,boden-24);x.rotate((90-win)*Math.PI/180);x.fillStyle='#1f5a45';x.beginPath();x.moveTo(-14,28);x.lineTo(-14,-22);x.quadraticCurveTo(-13,-38,-6,-46);x.lineTo(-6,-66);x.lineTo(6,-66);x.lineTo(6,-46);x.quadraticCurveTo(13,-38,14,-22);x.lineTo(14,28);x.fill();x.fillStyle='#ffe9c4';x.fillRect(-14,-14,28,24);x.fillStyle='#f4c65a';x.fillRect(-7,-62,14,18);if(!k){x.fillStyle='#d9a066';x.fillRect(-6,-78,12,14)}if(k){x.fillStyle='#fff6e6';for(let i=0;i<(schaum?16:7);i++){x.beginPath();x.arc(Math.sin(i*2.4)*(schaum?20:8),-70-(i*5%26),schaum?8:5,0,7);x.fill()}}x.restore()}
  if(k){x.save();x.translate(70+k.x*S-cam,Math.max(14,boden-6-k.y*S));x.rotate(k.x);x.fillStyle='#d9a066';x.fillRect(-7,-6,14,12);x.fillStyle='#a86f3c';x.fillRect(3,-6,4,12);x.restore()}
  x.fillStyle='#fff6e6';if(ph===0){text('Tippen, um den Winkel zu setzen',B/2,34,19);text(Math.round(win)+'°',B/2,62,22)}
+ if(ph<2){const w=Math.round(Math.abs(wind)*10);text(w?`Wind ${wind<0?'von vorn':'von hinten'}: ${w}`:'Windstill',B/2,98,17);if(w){const l=wind*50,y=112;x.fillRect(B/2-Math.abs(l),y,Math.abs(l)*2,4);x.beginPath();x.moveTo(B/2+l+Math.sign(l)*14,y+2);x.lineTo(B/2+l,y-7);x.lineTo(B/2+l,y+11);x.fill()}}
  if(ph===1)text('Jetzt der Druck!',B/2,34,19);
  if(ph===1||ph===2&&k&&!cam){x.fillStyle='#2b0a1c';x.fillRect(110,50,260,24);x.fillStyle='#9adfcd';x.fillRect(114+252*.8,54,252*.12,16);x.fillStyle='#c93a2b';x.fillRect(114+252*.92,54,252*.08,16);x.fillStyle='#ffe2a8';x.fillRect(114,54,Math.max(2,252*dr),16);x.fillStyle='#fff';x.fillRect(112+252*dr,48,4,28)}
  if(ph===3){text(weite.toFixed(1).replace('.',',')+' Meter',B/2,52,34);text(schaum?'Übergeschäumt! Tippen für den nächsten Versuch':weite>75?'Wahnsinn! Tippen für den nächsten Versuch':'Tippen für den nächsten Versuch',B/2,82,17)}};
-const lauf=z=>{if(!laeuft)return;const t=(z-t0)/1000;if(ph===0)win=45-Math.cos(t*2.6)*37;if(ph===1)dr=.5-Math.cos(t*5.2)*.5;
- if(ph===2){const dt=Math.min(.05,(z-k.l)/1000);k.l=z;for(let i=0;i<2;i++){k.x+=k.a*dt;k.y+=k.b*dt;k.b-=9.81*dt}if(k.y<=0){k.y=0;k.x=weite;ph=3;bK.biete(Math.round(weite*10)/10);ok('korken')}}
+const lauf=z=>{if(!laeuft)return;const t=(z-t0)/1000;if(ph===0)win=45-Math.cos(t*3)*37;if(ph===1)dr=.5-Math.cos(t*5.2)*.5;
+ if(ph===2){const dt=Math.min(.05,(z-k.l)/1000);k.l=z;for(let i=0;i<2;i++){k.a+=wind*dt;k.x+=k.a*dt;k.y+=k.b*dt;k.b-=9.81*dt}if(k.y<=0){k.y=0;k.x=weite;ph=3;bK.biete(Math.round(weite*10)/10);ok('korken')}}
  mal();requestAnimationFrame(lauf)};
-const tipp=()=>{t0=performance.now();if(ph===0)ph=1;else if(ph===1){schaum=dr>.92;const v=9+21*(schaum?.35:dr),r=win*Math.PI/180;weite=v*v*Math.sin(2*r)/9.81;k={x:0,y:.01,a:v*Math.cos(r),b:v*Math.sin(r),l:t0};ph=2;if(laut){plopp.currentTime=0;plopp.play().catch(()=>{})}}else if(ph===3){ph=0;k=null;dr=0;bK.zu()}};
+const tipp=()=>{t0=performance.now();if(ph===0)ph=1;else if(ph===1){schaum=dr>.92;const v=9+21*(schaum?.35:dr),r=win*Math.PI/180;const fl=2*v*Math.sin(r)/9.81;weite=Math.max(0,Math.min(92,v*Math.cos(r)*fl+.5*wind*fl*fl));k={x:0,y:.01,a:v*Math.cos(r),b:v*Math.sin(r),l:t0};ph=2;if(laut){plopp.currentTime=0;plopp.play().catch(()=>{})}}else if(ph===3){wind=zufall(21)/10-1;ph=0;k=null;dr=0;bK.zu()}};
 c.onpointerdown=e=>{if(e.button===0)c._d=[e.clientX,e.clientY]};c.onclick=tipp;c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)tipp()}};
 mal();const io=new IntersectionObserver(e=>{const s=e[0].isIntersecting;if(s&&!laeuft){laeuft=true;if(k)k.l=performance.now();requestAnimationFrame(lauf)}else if(!s)laeuft=false});io.observe(c)}
 
@@ -278,9 +341,24 @@ const Q=[['Wo auf der Welt beginnt das neue Jahr zuerst?',['Kiribati','Japan','I
 ['Welche Farbe soll Unterwäsche in Italien an Silvester haben?',['Rot','Weiß','Gold'],'Rot soll Glück und Liebe bringen.'],
 ['Welcher Stoff färbt Feuerwerk rot?',['Strontium','Kupfer','Natrium'],'Kupfer leuchtet blau, Natrium gelb.'],
 ['Was werfen Dänen ihren Freunden traditionell vor die Tür?',['Altes Geschirr','Alte Schuhe','Konfetti'],'Je größer der Scherbenhaufen, desto beliebter ist man.'],
-['Auf welchen Wochentag fällt der 1. Januar 2027?',['Freitag','Donnerstag','Samstag'],'Ein langes Wochenende zum Ausschlafen.']];
-let qi=0,pt=0;const frage=()=>{const [f,a,e]=Q[qi];$('qs').textContent=`Frage ${qi+1} von ${Q.length}`;$('qf').textContent=f;$('qe').textContent='';$('qw').hidden=true;const A=$('ant');A.replaceChildren();[...a].sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(!$('qw').hidden)return;const r=t===a[0];if(r)pt++;[...A.children].forEach(k=>{if(k.textContent===a[0])k.className='r'});if(!r)b.className='f';$('qe').textContent=(r?'Richtig! ':'Leider nein. ')+e;$('qw').textContent=qi<Q.length-1?'Nächste Frage':'Ergebnis zeigen';$('qw').hidden=false};A.append(b)})};
-$('qw').onclick=()=>{if(qi>=Q.length){qi=pt=0;bQ.zu();frage();return}if(++qi<Q.length)frage();else{$('qs').textContent='Geschafft';$('qf').textContent=`${pt} von ${Q.length} richtig`;$('ant').replaceChildren();$('qe').textContent=pt===8?'Perfekt! Du darfst um Mitternacht den Sekt öffnen.':pt>4?'Stark! Damit kannst du am Tisch ordentlich angeben.':'Macht nichts. Nächstes Jahr ist ja auch noch Silvester.';$('qw').textContent='Noch einmal spielen';bQ.biete(pt);ok('quiz')}};frage();
+['Auf welchen Wochentag fällt der 1. Januar 2027?',['Freitag','Donnerstag','Samstag'],'Ein langes Wochenende zum Ausschlafen.'],
+['Mit welchem Marsch endet traditionell das Neujahrskonzert der Wiener Philharmoniker?',['Radetzky-Marsch','Triumphmarsch','Florentiner Marsch'],'Das Publikum klatscht dabei im Takt mit.'],
+['Welcher Papst führte 1582 den Kalender ein, nach dem wir heute Neujahr feiern?',['Gregor XIII.','Pius IX.','Silvester I.'],'Deshalb heißt er gregorianischer Kalender.'],
+['Welches Element färbt Feuerwerk grün?',['Barium','Strontium','Calcium'],'Strontium brennt rot, Calcium orange.'],
+['Wo heißt der Jahreswechsel „Hogmanay“?',['In Schottland','In Norwegen','In Portugal'],'In Edinburgh wird mehrere Tage gefeiert.'],
+['Wann wurde „Dinner for One“ vom NDR aufgezeichnet?',['1963','1953','1973'],'Mit Freddie Frinton und May Warden.'],
+['Welches Tierkreiszeichen beginnt in China im Februar 2027?',['Ziege','Affe','Drache'],'Sie löst das Pferd ab.'],
+['Wie viele Sekunden hat ein ganzer Tag?',['86.400','68.400','84.600'],'24 mal 60 mal 60.'],
+['Was erklingt in Japan zum Jahreswechsel 108 Mal?',['Tempelglocken','Taiko-Trommeln','Dampfpfeifen'],'Jeder Schlag steht für eine menschliche Begierde.'],
+['Wer schrieb den bekannten Text zu „Auld Lang Syne“?',['Robert Burns','Charles Dickens','Oscar Wilde'],'Der schottische Dichter notierte ihn 1788.'],
+['Wo feiern Menschen mit als Letzte Neujahr?',['Amerikanisch-Samoa','Fidschi','Neuseeland'],'Bei uns ist es dann schon der 1. Januar, 12 Uhr mittags.'],
+['Welcher Fisch kommt an Silvester in Deutschland traditionell auf den Tisch?',['Karpfen','Forelle','Scholle'],'Eine Schuppe im Portemonnaie soll Geld bringen.'],
+['Wie viele Tage hat das Jahr 2027?',['365','366','364'],'Das nächste Schaltjahr ist 2028.']];
+let qi=0,pt=0,R=[],qt=0;const frage=()=>{if(!qi)R=[...Q].map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,8).map(q=>q[1]);const [f,a,e]=R[qi],A=$('ant');let rest=15;$('qf').textContent=f;$('qe').textContent='';$('qw').hidden=true;
+ const kopf=()=>$('qs').textContent=`Frage ${qi+1} von 8, noch ${rest} s`,fertigF=b=>{clearInterval(qt);$('qs').textContent=`Frage ${qi+1} von 8`;const r=b&&b.textContent===a[0];if(r)pt++;[...A.children].forEach(k=>{if(k.textContent===a[0])k.className='r'});if(b&&!r)b.className='f';$('qe').textContent=(r?'Richtig! ':b?'Leider nein. ':'Zeit abgelaufen! ')+e;$('qw').textContent=qi<7?'Nächste Frage':'Ergebnis zeigen';$('qw').hidden=false};
+ clearInterval(qt);if(qi){kopf();qt=setInterval(()=>{if(document.hidden)return;rest--;kopf();if(rest<=0)fertigF(null)},1000)}else $('qs').textContent='Frage 1 von 8, danach läuft die Uhr';
+ A.replaceChildren(...a.map(t=>[Math.random(),t]).sort((x,y)=>x[0]-y[0]).map(([,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if($('qw').hidden)fertigF(b)};return b}))};
+$('qw').onclick=()=>{if(qi>=8){qi=pt=0;bQ.zu();frage();return}if(++qi<8)frage();else{$('qs').textContent='Geschafft';$('qf').textContent=`${pt} von 8 richtig`;$('ant').replaceChildren();$('qe').textContent=pt===8?'Perfekt! Die nächste Runde Sekt geht auf die anderen.':pt>4?'Stark! Damit kannst du am Tisch ordentlich angeben.':'Macht nichts. Es warten noch andere Fragen auf dich.';$('qw').textContent='Neue Runde, neue Fragen';bQ.biete(pt);ok('quiz')}};frage();
 
 // Zeitkapsel
 let brief=lade('silvester-kapsel','');if(typeof brief!=='string')brief='';
