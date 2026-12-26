@@ -4,6 +4,6 @@ Countdown, Feuerwerk über Dortmund und kleine Spiele von Sabine & Mike.
 Seite: https://hoffbros.github.io/silvester/
 
 - `index.html`: die komplette Seite
-- `lied.mp3`, `lied2.mp3`: „Einen guten Rutsch“ in zwei Versionen von Sabine & Mike
+- `lied.mp3`, `lied2.mp3`: „Einen guten Rutsch“ in zwei Versionen von Sabine & Mike, `-ohne` ist jeweils das Playback für den Karaoke-Modus
 - `netz.js`: gebündelte Firestore-Anbindung der Bestenlisten (Quelle: `quelle/netz.js`)
 - Schriften Figtree und Limelight stehen unter der SIL Open Font License
