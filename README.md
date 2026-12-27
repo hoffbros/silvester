@@ -9,3 +9,4 @@ Seite: https://hoffbros.github.io/silvester/
 - `prost.mp3`: Gläserklingen
 - Aufbau: fünf Bereiche (`SEITEN` im Skript), Partymodus auch direkt über `?party`
 - Schriften Figtree, Limelight und Kalam stehen unter der SIL Open Font License
+- Quizshow „Klau mir die Krone“: Fragen stehen im Skript unter `const D={`, gespielt wird auf einem Gerät ohne Datenbank
